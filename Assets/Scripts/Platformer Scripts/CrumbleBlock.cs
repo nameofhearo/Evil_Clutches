@@ -8,6 +8,8 @@ public class CrumbleBlock : MonoBehaviour
     private Animator animator;
     private BoxCollider2D bc;
 
+    public GameObject breakSound;
+
 
     //both fixPoint and isBroken switches are handeled by the unity animations for CrumbleBlock
     public bool isBroken = false;
@@ -24,7 +26,12 @@ public class CrumbleBlock : MonoBehaviour
     public void OnTriggerEnter2D(Collider2D collision)
     {
         animator.Play("CrumbleBlockBreak");
-
+        if(collision.gameObject.CompareTag("Player"))
+        {
+            GameObject temp = Instantiate(breakSound, transform.position, Quaternion.identity);
+            Destroy(temp, 1.0f);
+           
+        }
 
     }
 

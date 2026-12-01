@@ -4,6 +4,7 @@ using UnityEngine;
 public class FootColider : MonoBehaviour
 {
     public float jumpForce = 10f;
+    public float springForce = 100f;
     private Rigidbody2D player;
     void Start()
     {
@@ -14,11 +15,15 @@ public class FootColider : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Enemy") && player.linearVelocity.y < 0)
         {
-            player.linearVelocity = new Vector2(player.linearVelocity.x, jumpForce);
+           
             if(collision.GetComponent<EnemyPatrol>())
             {
                 collision.GetComponent<EnemyPatrol>().GotHit();
             }
+        }
+        if(collision.gameObject.CompareTag("Spring") && player.linearVelocity.y < 0)
+        {
+            player.linearVelocity = new Vector2(player.linearVelocity.x, springForce);
         }
     }
     

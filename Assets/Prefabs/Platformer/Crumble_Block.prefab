@@ -203,5 +203,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffd9a056f0cfe4c4781565f1db06f542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrumbleBlock
+  breakSound: {fileID: 6381072466133071923, guid: fcb002b780e389a4186d97b170031b67, type: 3}
   isBroken: 0
   fixPoint: 0
