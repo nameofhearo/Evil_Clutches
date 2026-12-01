@@ -28,6 +28,8 @@ public class PlatformerMovement : MonoBehaviour
     public GameObject sfxPlayer; //do not know how to do multiple sounds from one player
 
     public GameObject jumpPlayer;
+    public GameObject hurtSound;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -99,6 +101,8 @@ public class PlatformerMovement : MonoBehaviour
             if(collision.transform.position.x < transform.position.x)
             {
                 rb.linearVelocity = new Vector2(knockbackForce, jumpForce);
+                GameObject temp = Instantiate(hurtSound, transform.position, Quaternion.identity);
+                Destroy(temp, 1.0f);
             }
             else
             {

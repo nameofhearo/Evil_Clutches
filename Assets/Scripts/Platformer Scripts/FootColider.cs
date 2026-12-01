@@ -18,6 +18,7 @@ public class FootColider : MonoBehaviour
            
             if(collision.GetComponent<EnemyPatrol>())
             {
+                player.linearVelocity = new Vector2(player.linearVelocity.x, jumpForce);
                 collision.GetComponent<EnemyPatrol>().GotHit();
             }
         }
